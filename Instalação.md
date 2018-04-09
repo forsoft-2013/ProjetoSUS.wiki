@@ -5,12 +5,12 @@
 - Apache2
 - MySQL
 - PHP >= 7.1
-    - PHP curl
-    - PHP mysql
-    - PHP mbstring
-    - PHP XML
-    - PHP json
-    - PHP common
+    - php-curl
+    - php-mysql
+    - php-mbstring
+    - php-xml
+    - php-json
+    - php-common
 - GIT
 - Node e NPM
 - Composer
