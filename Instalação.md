@@ -22,11 +22,19 @@
 ```bash
 #!/bin/bash
 
+# Checar se a distro é debian para incluir um repositório php mais atualizado
+version=$(cat /proc/version)
+if [[ $version = *"debian"* ]]; then
+  sudo apt-get install apt-transport-https lsb-release ca-certificates
+  sudo wget -O /etc/apt/trusted.gpg.d/php.gpg https://packages.sury.org/php/apt.gpg
+  echo "deb https://packages.sury.org/php/ $(lsb_release -sc) main" | sudo tee /etc/apt/sources.list.d/php.list
+fi
+
 # Atualizar repositórios e aplicativos
 sudo apt update && sudo apt upgrade
 
 # Instalar dependências
-sudo apt install curl git apache2 mysql php php-mysql php-mbstring php-xml php-curl php-common php-json php-cli --yes
+sudo apt install curl git apache2 mysql-server php php-mysql php-mbstring php-xml php-curl php-common php-json php-cli --yes
 
 ## Instalação do Node e do NPM
 # Obtendo a versão do Node mais recente
