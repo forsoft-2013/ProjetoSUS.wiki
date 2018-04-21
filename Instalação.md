@@ -22,12 +22,16 @@
 ```bash
 #!/bin/bash
 
-# Checar se a distro é debian para incluir um repositório php mais atualizado
+# Checar se a distro é debian para incluir um repositório php e mysql-server mais atualizado
 version=$(cat /proc/version)
 if [[ $version = *"debian"* ]]; then
   sudo apt-get install apt-transport-https lsb-release ca-certificates
   sudo wget -O /etc/apt/trusted.gpg.d/php.gpg https://packages.sury.org/php/apt.gpg
   echo "deb https://packages.sury.org/php/ $(lsb_release -sc) main" | sudo tee /etc/apt/sources.list.d/php.list
+
+  echo -e "deb http://repo.mysql.com/apt/debian/ stretch mysql-5.7\ndeb-src http://repo.mysql.com/apt/debian/ stretch mysql-5.7" > /etc/apt/sources.list.d/mysql.list
+  wget -O /tmp/RPM-GPG-KEY-mysql https://repo.mysql.com/RPM-GPG-KEY-mysql --no-check-certificate
+  apt-key add /tmp/RPM-GPG-KEY-mysql
 fi
 
 # Atualizar repositórios e aplicativos
