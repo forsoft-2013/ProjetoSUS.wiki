@@ -70,6 +70,13 @@ echo -e "\n\nO ambiente está preparado!"
 ```bash
 #!/bin/bash
 
+# Checando se a chave ssh já foi gerada
+SSHKEY=$(ssh-add -L)
+if [[ ! $SSHKEY = "ssh-rsa"* ]]; then
+  ssh-keygen
+fi
+
+
 # Clonando o repositório
 git clone git@github.com:forsoft-2013/ProjetoSUS.git ProjetoSUS
 
